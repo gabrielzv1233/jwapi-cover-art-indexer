@@ -35,7 +35,7 @@ py -m pip install -r requirements.txt
 ## Crawl and build the database
 
 ```bash
-py cover_art_indexer.py crawl
+py indexer.py crawl
 ```
 
 The default database is `cover_art_index.sqlite3`.
@@ -45,10 +45,10 @@ The terminal shows Rich progress for folder scanning, metadata indexing, thumbna
 Useful options:
 
 ```bash
-py cover_art_indexer.py crawl --workers 12
-py cover_art_indexer.py crawl --force
-py cover_art_indexer.py crawl --prune
-py cover_art_indexer.py --database covers.db crawl
+py indexer.py crawl --workers 12
+py indexer.py crawl --force
+py indexer.py crawl --prune
+py indexer.py --database covers.db crawl
 ```
 
 Behavior on later runs:
@@ -62,7 +62,7 @@ Behavior on later runs:
 ## Test a local image against the index
 
 ```bash
-py cover_art_indexer.py search "C:\path\to\cover.jpg"
+py indexer.py search "C:\path\to\cover.jpg"
 ```
 
 Search displays progress and elapsed time while hashing the upload and comparing it with every processed cover.
@@ -70,7 +70,7 @@ Search displays progress and elapsed time while hashing the upload and comparing
 Return JSON for use by an API:
 
 ```bash
-py cover_art_indexer.py search "C:\path\to\cover.jpg" --limit 20 --json
+py indexer.py search "C:\path\to\cover.jpg" --limit 20 --json
 ```
 
 The JSON response also contains `elapsed_seconds`. Progress is written to stderr, so stdout remains valid JSON.
@@ -78,13 +78,13 @@ The JSON response also contains `elapsed_seconds`. Progress is written to stderr
 Search an image URL:
 
 ```bash
-py cover_art_indexer.py search "https://example.com/image.jpg"
+py indexer.py search "https://example.com/image.jpg"
 ```
 
 ## Database statistics
 
 ```bash
-py cover_art_indexer.py stats
+py indexer.py stats
 ```
 
 Statistics separately show discovered paths, completed fingerprints, and paths that are waiting or previously failed.
@@ -94,7 +94,7 @@ Statistics separately show discovered paths, completed fingerprints, and paths t
 The default API thumbnail size is 32 pixels because that was the requested index format. It is very lightweight, but closely related fan covers may collapse into nearly identical fingerprints at that size. You can build a more discriminating index with:
 
 ```bash
-py cover_art_indexer.py crawl --thumbnail-size 128 --force
+py indexer.py crawl --thumbnail-size 128 --force
 ```
 
 Changing `--thumbnail-size` without `--force` will not reprocess paths that already have fingerprints, which prevents accidental duplicate API usage.
